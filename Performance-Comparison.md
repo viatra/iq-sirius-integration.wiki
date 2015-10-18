@@ -8,6 +8,17 @@ The diagram definitions are contained by the project [org.eclipse.incquery.examp
 
 ### Semantics
 
+The diagram is defined according to the following rules:
+
+* A node is created for each ApplicationType elements
+* Two nodes are connected, if all of the following statements are true on the pair of source and target ApplicationTypes:
+  * There is at least one ApplicationInstance in source and in target which are mapped to HostInstances capable of communicating.
+    * Two HostInstances are capable of communicating if
+      * They equal
+      * Target HostInstance is included by the communicatesWith reference of the source HostInstance
+  * There is a Transition in the state machine of source ApplicationType with action "sendSignal(<appId>,<msg>)", where <appId> is the ID of the target ApplicationType
+  * There is a Transition in the state machine of target ApplicationType with action "waitForSignal(<msg>)", where <msg> equals to the <msg> section in the appropriate sendSignal transition.
+
 ### Implementation in Acceleo MTL
 
 #### Caveats of the MTL language
