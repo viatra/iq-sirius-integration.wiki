@@ -1,6 +1,8 @@
 # Performance Comparison
 
 This page intends to describe the method used to compare the performance of the Acceleo-MTL and IncQuery based diagrams. To compare the two different technologies, a diagram description is provided with two different implementation: one with Acceleo MTL queries (which is available in Sirius by default) and one with EMF-IncQuery queries. Then the same set of operations are executed on an instance model using each implementations, which gives a comparison of performance for these technologies.
+
+As for a simple-structured diagram, where the nodes and connections can be matched to simple elements and references between them, the performance cost of the in-memory model enumeration is negligible compared to the overhead of the diagramming framework itself, it is crucial to compare these technologies using a diagram definition which results in relatively few nodes and connections but requires a large model to be traversed.
    
 ## Diagram definitions
 
@@ -25,13 +27,13 @@ The diagram is defined according to the following rules:
 2. Nodes are `[self.appTypes/]`
 3. Self is connected to target:
 
-     [self.cps.appTypes->select(a : ApplicationType |
-       (not self.instances->select(allocatedTo <> null).allocatedTo.communicateWith
-         ->asSet()->intersection(a.instances->select(allocatedTo <> null).allocatedTo->asSet())->isEmpty())
-       and (not self.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
-       and (not a.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
-     )/]
-
+<pre>
+[self.cps.appTypes->select(a : ApplicationType |
+  (not self.instances->select(allocatedTo <> null).allocatedTo.communicateWith->asSet()->intersection(a.instances->select(allocatedTo <> null).allocatedTo->asSet())->isEmpty())
+  and (not self.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
+  and (not a.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
+)/]
+</pre>
 
 > Note: This implementation doesn't meet the upper specification. It's created this way to make the MTL parser to enumerate the same model as the IQ implementation does. The missing part is to extract the textually encoded ApplicationType ID and message fields and compare them.
 
@@ -42,3 +44,28 @@ The [Acceleo MTL](https://eclipse.org/acceleo/) has poor documentation. In theor
 * A query like `[set.feature1]` is a syntactic sugar for `[set->collect(a|a.feature1)]`, and collect has a slightly unexpected behavior when using with reference features with one multiplicity. When it encounters an unset reference during enumerating the elements if the set, it makes the whole query to fail (additionally, it fails silently, as the query does not raise an error but returns with a single, generic EObject without a trace about what happened). To avoid this problem, the above query can be reprhased to filter the set before trying to collect its elemens: `[set->select(a|a.feature1<>null).feature1]`.
 
 ### Implementation in EMF-IncQuery
+
+1. Root element is `cyberPhysicalSystem.CyberPhysicalSystem`
+2. Nodes are `iqpl: @Bind(parent="self") @Return(result="child") pattern nodesApps(parent: CyberPhysicalSystem, child: ApplicationType) { CyberPhysicalSystem.appTypes(parent, child); }`
+3. Self is connected to target:
+
+<pre>
+iqpl: @Bind(parent="self") @Return(result="child") 
+pattern connectionCommunicating(parent: ApplicationType, child: ApplicationType) {  
+  ApplicationType.instances(parent, parenti); 
+  ApplicationType.instances(child, childi); 
+  find org.eclipse.incquery.examples.cps.viewpoint.connectedCommunicatingAppInstances(parenti, childi);
+}
+</pre>
+
+The referenced query is defined in `/org.eclipse.incquery.examples.cps.viewpoint/src/org/eclipse/incquery/examples/cps/viewpoint/cpsXformM2M.eiq`
+
+## Selecting an input model
+
+To meet the requirements specified in the introduction (few graphical elements with large traversed model), some properies of the instance model has to be constrained:
+
+* As all ApplicationTypes are represented as nodes, only a few dozen of them is allowed
+* The number of nodes already limits the number of possible connections (considering the diagram specification does not crete parallel connections)
+* To increase the size of the traversed model, the number of the following elements can be scaled arbitrarily:
+  * HostTypes and HostInstances
+  * States and Transitions (with valid sendSignal() and waitForSignal() actions)
