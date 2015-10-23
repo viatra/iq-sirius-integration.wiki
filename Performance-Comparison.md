@@ -21,6 +21,20 @@ The diagram is defined according to the following rules:
 
 ### Implementation in Acceleo MTL
 
+1. Root element is `cyberPhysicalSystem.CyberPhysicalSystem`
+2. Nodes are `[self.appTypes/]`
+3. Self is connected to target:
+
+     [self.cps.appTypes->select(a : ApplicationType |
+       (not self.instances->select(allocatedTo <> null).allocatedTo.communicateWith
+         ->asSet()->intersection(a.instances->select(allocatedTo <> null).allocatedTo->asSet())->isEmpty())
+       and (not self.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
+       and (not a.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
+     )/]
+
+
+> Note: This implementation doesn't meet the upper specification. It's created this way to make the MTL parser to enumerate the same model as the IQ implementation does. The missing part is to extract the textually encoded ApplicationType ID and message fields and compare them.
+
 #### Caveats of the MTL language
 
 The [Acceleo MTL](https://eclipse.org/acceleo/) has poor documentation. In theory it is an [OCL](http://www.omg.org/spec/OCL/) implementation, but uses a completely different syntax than specified by the OMG. I've came through some undocumented behavior which I would like to share in the following section:
