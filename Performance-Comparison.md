@@ -4,7 +4,9 @@ This page intends to describe the method used to compare the performance of the 
 
 As for a simple-structured diagram, where the nodes and connections can be matched to simple elements and references between them, the performance cost of the in-memory model enumeration is negligible compared to the overhead of the diagramming framework itself, it is crucial to compare these technologies using a diagram definition which results in relatively few nodes and connections but requires a large model to be traversed.
    
-## Requirements
+## Setup
+
+### Requirements
 
 The following list is needed if starting from an Eclipse IDE for Committers (Mars):
 * Mars update site (http://download.eclipse.org/releases/mars):
@@ -15,6 +17,16 @@ The following list is needed if starting from an Eclipse IDE for Committers (Mar
   * EMF-IncQuery SDK 1.0.1
 * VIATRA (http://download.eclipse.org/viatra2/emf/updates/release):
   * VIATRA EMF Runtime 0.7
+
+### Host workspace
+
+Import the following projects:
+* everything except `org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.models` from `<this repo>/host`
+* from https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test
+  * org.eclipse.incquery.examples.cps.deployment
+  * org.eclipse.incquery.examples.cps.model
+  * org.eclipse.incquery.examples.cps.traceability
+  * org.eclipse.incquery.examples.cps.xform.m2m.util
 
 ## Diagram definitions
 
