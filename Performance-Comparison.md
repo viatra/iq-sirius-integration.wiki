@@ -28,6 +28,10 @@ Import the following projects:
   * org.eclipse.incquery.examples.cps.traceability
   * org.eclipse.incquery.examples.cps.xform.m2m.util
 
+### Runtime workspace
+
+Import everything under https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius
+
 ## Diagram definitions
 
 The diagram definitions are contained by the project [org.eclipse.incquery.examples.cps.viewpoint](https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius/org.eclipse.incquery.examples.cps.viewpoint). The odesign file contains a couple of MTL-IQ diagram pairs, but this page discusses only one pair: *cps-triggers* and *cps-triggers-iq*.
