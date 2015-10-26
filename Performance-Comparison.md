@@ -28,6 +28,11 @@ Import the following projects:
   * org.eclipse.incquery.examples.cps.traceability
   * org.eclipse.incquery.examples.cps.xform.m2m.util
 
+### Runtime Eclipse
+
+* Set heap size to at least 4G (8G is better): `-Xmx4G`
+* Uncheck `org.eclipse.incquery.viewers.*` plugins
+
 ### Runtime workspace
 
 Import everything under https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius
