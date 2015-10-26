@@ -30,8 +30,18 @@ Import the following projects:
 
 ### Runtime Eclipse
 
-* Set heap size to at least 4G (8G is better): `-Xmx4G`
-* Uncheck `org.eclipse.incquery.viewers.*` plugins
+  * Set heap size to at least 4G (8G is better): `-Xmx4G`
+  * Uncheck `org.eclipse.incquery.viewers.*` plugins if you get exceptions in the console:
+
+    ```
+    org.osgi.framework.BundleException: Could not resolve module: org.eclipse.incquery.viewers.tooling.ui [399]
+       Unresolved requirement: Require-Bundle: org.eclipse.incquery.viewers.runtime; bundle-version="0.8.0"
+         -> Bundle-SymbolicName: org.eclipse.incquery.viewers.runtime; bundle-version="1.0.1.201508191609"; singleton:="true"
+            org.eclipse.incquery.viewers.runtime [398]
+              Unresolved requirement: Import-Package: org.eclipse.incquery.viewmodel.traceablilty.generic
+    ```
+
+
 
 ### Runtime workspace
 
