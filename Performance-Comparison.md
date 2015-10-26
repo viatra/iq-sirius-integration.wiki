@@ -4,6 +4,18 @@ This page intends to describe the method used to compare the performance of the 
 
 As for a simple-structured diagram, where the nodes and connections can be matched to simple elements and references between them, the performance cost of the in-memory model enumeration is negligible compared to the overhead of the diagramming framework itself, it is crucial to compare these technologies using a diagram definition which results in relatively few nodes and connections but requires a large model to be traversed.
    
+## Requirements
+
+The following list is needed if starting from an Eclipse IDE for Committers (Mars):
+* Mars update site (http://download.eclipse.org/releases/mars):
+  * Xtext SDK 2.8.x
+  * EMF SDK 2.x
+  * Sirius 3.0
+* EMF-IncQuery (http://download.eclipse.org/incquery/updates/release):
+  * EMF-IncQuery SDK 1.0.1
+* VIATRA (http://download.eclipse.org/viatra2/emf/updates/release):
+  * VIATRA EMF Runtime 0.7
+
 ## Diagram definitions
 
 The diagram definitions are contained by the project [org.eclipse.incquery.examples.cps.viewpoint](https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius/org.eclipse.incquery.examples.cps.viewpoint). The odesign file contains a couple of MTL-IQ diagram pairs, but this page discusses only one pair: *cps-triggers* and *cps-triggers-iq*.
