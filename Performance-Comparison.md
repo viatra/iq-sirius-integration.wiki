@@ -147,18 +147,18 @@ There is a model generator that creates CPS instances `org.eclipse.incquery.exam
 
 ### Time measurement
 
-Since it is hard to measure the runtime of query evaluation in a Sirius editor, we use Yourkit profiling to measure the total runtime of Interpreter.evaluateCollection().
+Since it is hard to measure the runtime of query evaluation in a Sirius editor, we use Yourkit profiling to measure the total runtime of `IInterpreter.evaluateCollection()`.
 
 ### Results
 
 Model name | Implementation | Init (ms) | Model update (ms) | Memory (total MB)
----------- | -------------- | --------------- | ----------------- | ----------------
-stat-16   | MTL            | TODO            | TODO              | TODO
-stat-16   | AQL            | TODO            | TODO              | TODO
-stat-16   | EIQ            | TODO            | TODO              | TODO
-stat-128   | MTL            | TODO            | TODO              | TODO
-stat-128   | AQL            | 812            | 484              | TODO
-stat-128   | EIQ            | 3515            | 31              | TODO
+---------- | -------------- | ---------------: | -----------------: | ----------------
+stat-16                     | MTL            | TODO            | TODO              | TODO
+stat-16                     | AQL            | TODO            | TODO              | TODO
+stat-16                     | EIQ            | TODO            | TODO              | TODO
+stat-128                    | MTL            | TODO            | TODO              | TODO
+stat-128                    | AQL            | 812             | 484               | TODO
+stat-128                    | EIQ            | 3515            | 31                | TODO
 model_860903650497632_fix   | MTL            | TODO            | TODO              | TODO
-model_860903650497632_fix   | AQL            | 5700           | 5375              | TODO
-model_860903650497632_fix   | EIQ            | 7609           | 46              | TODO
+model_860903650497632_fix   | AQL            | 5700            | 5375              | TODO
+model_860903650497632_fix   | EIQ            | 7609            | 46                | TODO
