@@ -151,14 +151,19 @@ Since it is hard to measure the runtime of query evaluation in a Sirius editor, 
 
 ### Results
 
-Model name | Implementation | Init (ms) | Model update (ms) | Memory (total MB)
----------- | -------------- | ---------------: | -----------------: | ----------------
-stat-16                     | MTL            | TODO            | TODO              | TODO
-stat-16                     | AQL            | TODO            | TODO              | TODO
-stat-16                     | EIQ            | TODO            | TODO              | TODO
-stat-128                    | MTL            | TODO            | TODO              | TODO
+Model name                  | Implementation | Init (ms)       | Model update (ms) | Memory (total MB)
+--------------------------- | -------------- | --------------: | ----------------: | ----------------
+stat-64                     | MTL            | 1200            | 468               | TODO
+stat-64                     | AQL            | 749             | 187               | TODO
+stat-64                     | EIQ            | 546             | 31                | TODO
+stat-128                    | MTL            | 1125            | 1062              | TODO
 stat-128                    | AQL            | 812             | 484               | TODO
 stat-128                    | EIQ            | 3515            | 31                | TODO
-model_860903650497632_fix   | MTL            | TODO            | TODO              | TODO
-model_860903650497632_fix   | AQL            | 5700            | 5375              | TODO
-model_860903650497632_fix   | EIQ            | 7609            | 46                | TODO
+model_860903650497632_fix   | MTL            | 31640           | 21000             | TODO
+model_860903650497632_fix   | AQL            | 5500            | 5312              | TODO
+model_860903650497632_fix   | EIQ            | 9977            | 31                | TODO
+
+* Initial memory:
+  * Without loading any representations: 358 MB
+  * After loading a minimal representation (stat-4): 400 MB
+* Note that EMF-IncQuery has a one-time `5,5 sec` cost for building query specification from the pattern description. This is once when loading the first representation with EIQ and no more until the next restart.
