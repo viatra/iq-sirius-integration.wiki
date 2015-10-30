@@ -138,3 +138,27 @@ There is a model generator that creates CPS instances `org.eclipse.incquery.exam
 
 ## Measurement
 
+### Benchmark scenario
+
+1. Create new representation with the selected implementation
+1. Once the diagram opened, enable the edges layer
+1. Save and close the diagram, and open it again to measure only query evaluation
+1. Change the model directly through the resource set that the editor uses to ensure that only change notifications are handled instead of resource reloading
+
+### Time measurement
+
+Since it is hard to measure the runtime of query evaluation in a Sirius editor, we use Yourkit profiling to measure the total runtime of Interpreter.evaluateCollection().
+
+### Results
+
+Model name | Implementation | Init (ms) | Model update (ms) | Memory (total MB)
+---------- | -------------- | --------------- | ----------------- | ----------------
+stat-16   | MTL            | TODO            | TODO              | TODO
+stat-16   | AQL            | TODO            | TODO              | TODO
+stat-16   | EIQ            | TODO            | TODO              | TODO
+stat-128   | MTL            | TODO            | TODO              | TODO
+stat-128   | AQL            | 812            | 484              | TODO
+stat-128   | EIQ            | 3515            | 31              | TODO
+model_860903650497632_fix   | MTL            | TODO            | TODO              | TODO
+model_860903650497632_fix   | AQL            | 5700           | 5375              | TODO
+model_860903650497632_fix   | EIQ            | 7609           | 46              | TODO
