@@ -24,15 +24,18 @@ The following list is needed if starting from an Eclipse IDE for Committers (Mar
 
 ### Host workspace
 
-Import the following projects:
-* from `<this repo>/host`
-  * org.eclipse.incquery.sirius.interpreter
-  * org.eclispe.sirius.diagram
-* from https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test
-  * org.eclipse.incquery.examples.cps.deployment
-  * org.eclipse.incquery.examples.cps.model
-  * org.eclipse.incquery.examples.cps.traceability
-  * org.eclipse.incquery.examples.cps.xform.m2m.util
+
+1. Clone the https://github.com/balazsgrill/iq-sirius-integration repository and check out the `referenced-queries` branch
+1. Clone the https://github.com/IncQueryLabs/incquery-examples-cps and check out the `sirius-integration-test` branch
+1. Import the following projects:
+  * from `<this repo>/host`
+    * org.eclipse.incquery.sirius.interpreter
+    * org.eclispe.sirius.diagram
+  * from https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test
+    * org.eclipse.incquery.examples.cps.deployment
+    * org.eclipse.incquery.examples.cps.model
+    * org.eclipse.incquery.examples.cps.traceability
+    * org.eclipse.incquery.examples.cps.xform.m2m.util
 
 ### Runtime Eclipse
 
