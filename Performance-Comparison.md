@@ -25,7 +25,9 @@ The following list is needed if starting from an Eclipse IDE for Committers (Mar
 ### Host workspace
 
 Import the following projects:
-* everything except `org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.models` from `<this repo>/host`
+* from `<this repo>/host`
+  * org.eclipse.incquery.sirius.interpreter
+  * org.eclispe.sirius.diagram
 * from https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test
   * org.eclipse.incquery.examples.cps.deployment
   * org.eclipse.incquery.examples.cps.model
@@ -35,17 +37,6 @@ Import the following projects:
 ### Runtime Eclipse
 
   * Set heap size to at least 4G (8G is better): `-Xmx4G`
-  * Uncheck `org.eclipse.incquery.viewers.*` plugins if you get exceptions in the console:
-
-    ```
-    org.osgi.framework.BundleException: Could not resolve module: org.eclipse.incquery.viewers.tooling.ui [399]
-       Unresolved requirement: Require-Bundle: org.eclipse.incquery.viewers.runtime; bundle-version="0.8.0"
-         -> Bundle-SymbolicName: org.eclipse.incquery.viewers.runtime; bundle-version="1.0.1.201508191609"; singleton:="true"
-            org.eclipse.incquery.viewers.runtime [398]
-              Unresolved requirement: Import-Package: org.eclipse.incquery.viewmodel.traceablilty.generic
-    ```
-
-
 
 ### Runtime workspace
 
@@ -53,7 +44,7 @@ Import everything under https://github.com/IncQueryLabs/incquery-examples-cps/tr
 
 ## Diagram definitions
 
-The diagram definitions are contained by the project [org.eclipse.incquery.examples.cps.viewpoint](https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius/org.eclipse.incquery.examples.cps.viewpoint). The odesign file contains a couple of MTL-IQ diagram pairs, but this page discusses only one pair: *cps-triggers* and *cps-triggers-iq*.
+The diagram definitions are contained by the project [org.eclipse.incquery.examples.cps.viewpoint](https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test/sirius/org.eclipse.incquery.examples.cps.viewpoint). The odesign file contains a couple of MTL-AQL-IQ diagram pairs, but this page discusses only one triple: *cps-triggers*.
 
 ### Semantics
 
@@ -65,8 +56,8 @@ The diagram is defined according to the following rules:
     * Two HostInstances are capable of communicating if
       * They equal
       * Target HostInstance is included by the communicatesWith reference of the source HostInstance
-  * There is a Transition in the state machine of source ApplicationType with action "sendSignal(<appId>,<msg>)", where <appId> is the ID of the target ApplicationType
-  * There is a Transition in the state machine of target ApplicationType with action "waitForSignal(<msg>)", where <msg> equals to the <msg> section in the appropriate sendSignal transition.
+  * There is a Transition in the state machine of source ApplicationType with action "sendSignal"
+  * There is a Transition in the state machine of target ApplicationType with action "waitForSignal".
 
 ### Implementation in Acceleo MTL
 
@@ -74,21 +65,37 @@ The diagram is defined according to the following rules:
 2. Nodes are `[self.appTypes/]`
 3. Self is connected to target:
 
-<pre>
+```
 [self.cps.appTypes->select(a : ApplicationType |
   (not self.instances->select(allocatedTo <> null).allocatedTo.communicateWith->asSet()->intersection(a.instances->select(allocatedTo <> null).allocatedTo->asSet())->isEmpty())
-  and (not self.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
-  and (not a.behavior.states.outgoingTransitions.action->select(v:String|v <> null)->isEmpty() )
+  and
+  (self.behavior.states.outgoingTransitions.action->select(v:String|v <> null and v.startsWith('sendSignal'))->size() > 0 )
+  and
+  (a.behavior.states.outgoingTransitions.action->select(v:String|v <> null and v.startsWith('waitForSignal'))->size() > 0 )
 )/]
-</pre>
-
-> Note: This implementation doesn't meet the upper specification. It's created this way to make the MTL parser to enumerate the same model as the IQ implementation does. The missing part is to extract the textually encoded ApplicationType ID and message fields and compare them.
+```
 
 #### Caveats of the MTL language
 
 The [Acceleo MTL](https://eclipse.org/acceleo/) has poor documentation. In theory it is an [OCL](http://www.omg.org/spec/OCL/) implementation, but uses a completely different syntax than specified by the OMG. I've came through some undocumented behavior which I would like to share in the following section:
 
 * A query like `[set.feature1]` is a syntactic sugar for `[set->collect(a|a.feature1)]`, and collect has a slightly unexpected behavior when using with reference features with one multiplicity. When it encounters an unset reference during enumerating the elements if the set, it makes the whole query to fail (additionally, it fails silently, as the query does not raise an error but returns with a single, generic EObject without a trace about what happened). To avoid this problem, the above query can be reprhased to filter the set before trying to collect its elemens: `[set->select(a|a.feature1<>null).feature1]`.
+
+### Implementation in AQL
+
+1. Root element is `cyberPhysicalSystem.CyberPhysicalSystem`
+2. Nodes are `aql: self.appTypes`
+3. Self is connected to target:
+
+```
+aql:self.cps.appTypes->select(a : cps::ApplicationType |
+  (self.instances.allocatedTo.communicateWith->intersection(a.instances.allocatedTo)->size() > 0 )
+  and
+  (self.behavior.states.outgoingTransitions.action->select(ac | ac.startsWith('sendSignal'))->size() > 0 )
+  and
+  (a.behavior.states.outgoingTransitions.action->select(ac | ac.startsWith('waitForSignal'))->size() > 0 )
+)
+```
 
 ### Implementation in EMF-IncQuery
 
@@ -99,9 +106,7 @@ The [Acceleo MTL](https://eclipse.org/acceleo/) has poor documentation. In theor
 <pre>
 iqpl: @Bind(parent="self") @Return(result="child") 
 pattern connectionCommunicating(parent: ApplicationType, child: ApplicationType) {  
-  ApplicationType.instances(parent, parenti); 
-  ApplicationType.instances(child, childi); 
-  find org.eclipse.incquery.examples.cps.viewpoint.connectedCommunicatingAppInstances(parenti, childi);
+  find org.eclipse.incquery.examples.cps.viewpoint.connectedCommunicatingAppTypes(parent, child);
 }
 </pre>
 
@@ -116,3 +121,17 @@ To meet the requirements specified in the introduction (few graphical elements w
 * To increase the size of the traversed model, the number of the following elements can be scaled arbitrarily:
   * HostTypes and HostInstances
   * States and Transitions (with valid sendSignal() and waitForSignal() actions)
+
+There is a model generator that creates CPS instances `org.eclipse.incquery.examples.cps.generator.tests`:
+  * Execute the SiriusInputGenerationTest after removing the @Ignore from the test cases for a given size
+  * The generated models are put in the `output` folder in the same project
+
+## Create representation
+
+1. Open the tree of the model file in the Model Explorer and right-click on the root element (CPS).
+1. Select one of MTL, AQL, IQ in `New representation`
+1. Initially, only the nodes are created (due to performance issues in Sirius layouting)
+1. To add edges, select the `Edges` layer (small stacked boxes)
+
+## Measurement
+
