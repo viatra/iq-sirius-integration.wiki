@@ -13,6 +13,10 @@ The following list is needed if starting from an Eclipse IDE for Committers (Mar
   * Xtext SDK 2.8.x
   * EMF SDK 2.x
   * Sirius 3.0
+* Sirius addons (http://download.eclipse.org/sirius/updates/releases/3.0.2/mars):
+  * Sirius Support for AQL (Experimental) Developer Resources
+  * Sirius Runtime Support for AQL (Experimental) Developer Resources
+  * Sirius Specification Editor Support for AQL (Experimental) Developer Resources
 * EMF-IncQuery (http://download.eclipse.org/incquery/updates/release):
   * EMF-IncQuery SDK 1.0.1
 * VIATRA (http://download.eclipse.org/viatra2/emf/updates/release):
