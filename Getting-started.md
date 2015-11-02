@@ -1,3 +1,7 @@
+## Getting started
+This page describes the step-by-step installation guide for the _iq-sirius-integration_ tool (including the installation of the transformation engine, and _IQPL_ interpreter).
+
+### Installation guide
  1. Download the _Eclipse Modeling Tools - Mars_ release from the download site (http://www.eclipse.org/downloads/)
  1. Install _Sirius_ from this update site (http://download.eclipse.org/sirius/updates/releases/3.0.0/mars)
  1. Install _EMF-IncQuery_ from this update site (http://download.eclipse.org/incquery/updates/release)
