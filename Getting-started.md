@@ -19,7 +19,7 @@ This page describes the step-by-step installation guide for the _iq-sirius-integ
    + _Concerto - Telecare (EMF)_ example:
      - _hu.bme.mit.inf.concerto.telecare.example.tdk.model_: this contains the metamodel of the source model.
      - _hu.bme.mit.inf.concerto.telecare.example.tdk.view.model_: this contains the metamodel of the target (view) model.
-   + _Socialnetwork_ example (basic examples for 1-1, 1-n, n-1 mapping):
+   + _Socialnetwork_ example (basic examples for 1-1, 1-n, n-1 mapping and for the IQPL interpreter):
      - _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.models_: this contains the metamodel of the source model (_model/socialnetwork_base_), and the metamodels of the target (view) models (_model/socialnetwork_many_one_1, model/socialnetwork_many_one_2, model/socialnetwork_one_many_1, model/socialnetwork_one_one_)
  1. Create a new _run configuration_
  1. Start the _runtime eclipse_
