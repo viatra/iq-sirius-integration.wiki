@@ -4,7 +4,7 @@
  + Download the _Eclipse Modeling Tools - Mars_ release from the download site (http://www.eclipse.org/downloads/)
  + Install _Sirius _from this update site (http://download.eclipse.org/sirius/updates/releases/3.0.0/mars)
  + Install _EMF-IncQuery_ from this update site (http://download.eclipse.org/incquery/updates/release)
- + Install _Viatra2 _from this update site (http://download.eclipse.org/viatra2/emf/updates/release)
+ + Install _Viatra2_ from this update site (http://download.eclipse.org/viatra2/emf/updates/release)
  + Clone this repository (_branch v2.0.0_)
    + Import the following projects from the repository's _host_ folder:
      - _hu.bme.mit.inf.eclipse.logging.utils_
