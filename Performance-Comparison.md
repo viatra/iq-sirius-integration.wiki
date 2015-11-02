@@ -30,7 +30,6 @@ The following list is needed if starting from an Eclipse IDE for Committers (Mar
 1. Import the following projects:
   * from `<this repo>/host`
     * org.eclipse.incquery.sirius.interpreter
-    * org.eclispe.sirius.diagram
   * from https://github.com/IncQueryLabs/incquery-examples-cps/tree/sirius-integration-test
     * org.eclipse.incquery.examples.cps.deployment
     * org.eclipse.incquery.examples.cps.model
