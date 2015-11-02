@@ -6,22 +6,22 @@
  + Install _EMF-IncQuery_ from this update site (http://download.eclipse.org/incquery/updates/release)
  + Install _Viatra2_ from this update site (http://download.eclipse.org/viatra2/emf/updates/release)
  + Clone this repository (_branch v2.0.0_)
-   + Import the following projects from the repository's _host_ folder:
-     - _hu.bme.mit.inf.eclipse.logging.utils_
-     - _org.eclipse.incquery.sirius.interpreter_
-     - _org.eclipse.incquery.viewmodel_
-     - _org.eclipse.incquery.viewmodel.sirius_
-     - _org.eclipse.sirius.diagram_
-   + Generate model code for _configuration_ and _traceability_ models (_org.eclipse.incquery.viewmodel/models_)
-   + Add an _API baseline_ or ignore it (_Window/Preferences/Plug-in Development/API Baselines_)
-   + Import the following examples from the repository's _host/examples_ folder:
-     + _Concerto - Telecare (EMF)_ example:
-       - _hu.bme.mit.inf.concerto.telecare.example.tdk.model_: this contains the metamodel of the source model.
-       - _hu.bme.mit.inf.concerto.telecare.example.tdk.view.model_: this contains the metamodel of the target (view) model.
-     + _Socialnetwork_ example (basic examples for 1-1, 1-n, n-1 mapping):
-       - _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.models_: this contains the metamodel of the source model (_model/socialnetwork_base_), and the metamodels of the target (view) models (_model/socialnetwork_many_one_1, model/socialnetwork_many_one_2, model/socialnetwork_one_many_1, model/socialnetwork_one_one_)
-   + Create a new _run configuration_
-   + Start the _runtime eclipse_
-   + Import corresponding _.design_ and _.sample_ projects from the repository's _runtime/examples_ folder.
+ + Import the following projects from the repository's _host_ folder:
+   - _hu.bme.mit.inf.eclipse.logging.utils_
+   - _org.eclipse.incquery.sirius.interpreter_
+   - _org.eclipse.incquery.viewmodel_
+   - _org.eclipse.incquery.viewmodel.sirius_
+   - _org.eclipse.sirius.diagram_
+ + Generate model code for _configuration_ and _traceability_ models (_org.eclipse.incquery.viewmodel/models_)
+ + Add an _API baseline_ or ignore it (_Window/Preferences/Plug-in Development/API Baselines_)
+ + Import the following examples from the repository's _host/examples_ folder:
+   + _Concerto - Telecare (EMF)_ example:
+     - _hu.bme.mit.inf.concerto.telecare.example.tdk.model_: this contains the metamodel of the source model.
+     - _hu.bme.mit.inf.concerto.telecare.example.tdk.view.model_: this contains the metamodel of the target (view) model.
+   + _Socialnetwork_ example (basic examples for 1-1, 1-n, n-1 mapping):
+     - _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.models_: this contains the metamodel of the source model (_model/socialnetwork_base_), and the metamodels of the target (view) models (_model/socialnetwork_many_one_1, model/socialnetwork_many_one_2, model/socialnetwork_one_many_1, model/socialnetwork_one_one_)
+ + Create a new _run configuration_
+ + Start the _runtime eclipse_
+ + Import corresponding _.design_ and _.sample_ projects from the repository's _runtime/examples_ folder.
      (it's recommended to clean these projects after the importing)
-   + Open one of the _.sample_ projects, and choose among the given diagrams (you'll find them if you open the _representations.aird_ file)
+ + Open one of the _.sample_ projects, and choose among the given diagrams (you'll find them if you open the _representations.aird_ file)
