@@ -8,4 +8,4 @@ As can be seen on the picture, the definition of abstract views is based on mode
 
 ---
 
-In addition, we extended the _Sirius_ environment in order to support the _IQPL_ language (_IncQuery Pattern Language_, see [documentation](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage)). As a result, beside _Acceleo/MTL, Aql, etc._ the _IQPL_ language can be used during the definition of the editor. Installation guide and examples are available at [getting started](https://github.com/FTSRG/iq-sirius-integration/wiki/Getting-started) page, performance comparison can be found at [this](https://github.com/FTSRG/iq-sirius-integration/wiki/Performance-Comparison) page.
+In addition, we extended the _Sirius_ environment in order to support the _IQPL_ language (_IncQuery Pattern Language_, see [documentation](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage)). As a result, beside _Acceleo/MTL, Aql, etc._ the _IQPL_ language can be used during the definition of the editor. Installation guide, examples and performance comparison can be found at [this](https://github.com/FTSRG/iq-sirius-integration/wiki/Performance-Comparison) page.
