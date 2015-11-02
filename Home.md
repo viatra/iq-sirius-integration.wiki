@@ -1,6 +1,6 @@
 ##### Welcome to the iq-sirius-integration wiki!
 ## Overview
-The aim of this tool is to extend the _Sirius_ editor in such a way, that the user will able to define abstract views using it. The simplified architecture of the tool is depicted below.
+The aim of this tool is to extend the _Sirius_ editor in such a way, that the user will able to define abstract views with _Sirius_. The simplified architecture of the tool is depicted below.
 
 ![Architecture (simplified)](https://github.com/FTSRG/iq-sirius-integration/blob/v2.0.0/docs/images/architecture_simplified.png)
 
