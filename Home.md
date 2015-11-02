@@ -1,5 +1,4 @@
 ##### Welcome to the iq-sirius-integration wiki!
-## Overview
 ## Installation guide
  + Download the _Eclipse Modeling Tools - Mars_ release from the download site (http://www.eclipse.org/downloads/)
  + Install _Sirius _from this update site (http://download.eclipse.org/sirius/updates/releases/3.0.0/mars)
