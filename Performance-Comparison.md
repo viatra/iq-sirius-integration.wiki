@@ -158,17 +158,17 @@ model_860903650497632_fix   | 63580      | 1233581      | 457230       | 167    
 
 ### Results
 
-Model name | Implementation | Init (ms) | Model update (ms) | Memory after fully loaded (total MB)
---------------------------- | -------------- | --------------: | ----------------: | ----------------:
-stat-64                     | MTL            | 1200            | 468               | 375
-stat-64                     | AQL            | 749             | 187               | 374
-stat-64                     | EIQ            | 546             | 31                | 424
-stat-128                    | MTL            | 1125            | 1062              | 380
-stat-128                    | AQL            | 812             | 484               | 370
-stat-128                    | EIQ            | 3515            | 31                | 469
-model_860903650497632_fix   | MTL            | 31640           | 21000             | 492
-model_860903650497632_fix   | AQL            | 5500            | 5312              | 538
-model_860903650497632_fix   | EIQ            | 9977            | 31                | 1207
+Model name | Implementation | Init (ms) | Model update (ms) | Memory after fully loaded (total MB) | Peak memory during evaluation (MB)
+--------------------------- | -------------- | --------------: | ----------------: | ------------: | ------------:
+stat-64                     | MTL            | 1200            | 468               | 375  | 400
+stat-64                     | AQL            | 749             | 187               | 374  | 560
+stat-64                     | EIQ            | 546             | 31                | 424  | 1756
+stat-128                    | MTL            | 1125            | 1062              | 380  | 727
+stat-128                    | AQL            | 812             | 484               | 370  | 683
+stat-128                    | EIQ            | 3515            | 31                | 469  | 1958
+model_860903650497632_fix   | MTL            | 31640           | 21000             | 492  | 1860
+model_860903650497632_fix   | AQL            | 5500            | 5312              | 538  | 1925
+model_860903650497632_fix   | EIQ            | 9977            | 31                | 1207 | 2514
 
 * Initial memory:
   * Without loading any representations: 358 MB
