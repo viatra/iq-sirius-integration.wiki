@@ -158,8 +158,8 @@ model_860903650497632_fix   | 63580      | 1233581      | 457230       | 167    
 
 ### Results
 
-Model name                  | Implementation | Init (ms)       | Model update (ms) | Memory (total MB)
---------------------------- | -------------- | --------------: | ----------------: | ----------------
+Model name | Implementation | Init (ms) | Model update (ms) | Memory after fully loaded (total MB)
+--------------------------- | -------------- | --------------: | ----------------: | ----------------:
 stat-64                     | MTL            | 1200            | 468               | TODO
 stat-64                     | AQL            | 749             | 187               | TODO
 stat-64                     | EIQ            | 546             | 31                | TODO
@@ -167,8 +167,8 @@ stat-128                    | MTL            | 1125            | 1062           
 stat-128                    | AQL            | 812             | 484               | TODO
 stat-128                    | EIQ            | 3515            | 31                | TODO
 model_860903650497632_fix   | MTL            | 31640           | 21000             | TODO
-model_860903650497632_fix   | AQL            | 5500            | 5312              | TODO
-model_860903650497632_fix   | EIQ            | 9977            | 31                | TODO
+model_860903650497632_fix   | AQL            | 5500            | 5312              | 538
+model_860903650497632_fix   | EIQ            | 9977            | 31                | 1457
 
 * Initial memory:
   * Without loading any representations: 358 MB
