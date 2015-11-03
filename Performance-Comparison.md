@@ -148,6 +148,14 @@ There is a model generator that creates CPS instances `org.eclipse.incquery.exam
 
 Since it is hard to measure the runtime of query evaluation in a Sirius editor, we use Yourkit profiling to measure the total runtime of `IInterpreter.evaluateCollection()`.
 
+### Input models
+
+Model name                  | # EObjects | # references | # attributes | # diagram nodes | # diagram edges
+--------------------------- | ---------: | -----------: | -----------: | ----------------: | ----------------:
+stat-64                     | 3550       | 34222        | 9471         | 12                | 17
+stat-128                    | 6994       | 124708       | 22129        | 17                | 13
+model_860903650497632_fix   | 63580      | 1233581      | 457230       | 167               | 6154
+
 ### Results
 
 Model name                  | Implementation | Init (ms)       | Model update (ms) | Memory (total MB)
