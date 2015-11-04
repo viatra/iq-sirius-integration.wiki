@@ -46,4 +46,11 @@ We can specify the transformation rules with a _configuration model_. This model
 In the _hu.bme.mit.concerto.telecare.example.tdk.view.design_ project, the _model_ folder contains the mentioned _configuration model_ used for the transformation framework. For instance the _Element Rule Descriptor Server(1)_ element describes the transformation rule which is responsible to manage the _Server_ elements (see the metamodels) on the target (view) model. In this case, we can specify
  + the _Element Type_: in this example this is _Server_; this property tells the framework which kind of element will be managed by this rule on the target model.
  + _Pattern FQN_: in this example this is "hu.bme.mit.concerto.telecare.example.tdk.view.design.patterns.element_server"; this is the _Fully Qualified Name_ of the graph pattern used as precondition.
+
+The _Reference Rule Descriptor_s are used to describe those transformation rules, which are responsible for references on the target model. In this case, we have to specify the _Reference_, which will be managed, the _Pattern FQN_ as a precondition, the _Element Rule Descriptor_ of the owner and the target of the reference.
+
+Finally, the _Attribute Rule Descriptor_s are really similar to _Reference Rule Descriptor_s, but we have to specify the managed attribute and the _Element Rule Descriptor_ of the owner of the attribute.
+
+In this project you will also find some further _.eiq_ files in the _src_ folder, which contain the definition of the graph patterns used during the transformation. This files have to be referred in the _configuration model_ (see _Configuration_ element's _Pattern Resource URIs_ property).
+
 #### The IQPL interpreter
