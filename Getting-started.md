@@ -35,7 +35,7 @@ In the following, the usage of the tool will be explained through some simple ex
  1. Open one of the _.sample_ projects, and choose among the given diagrams (you'll find them if you open the _representations.aird_ file)
 
 #### Model transformation tool
-The model transformation tool will be demonstrated using the _Concerto - Telecare (EMF)_ example. In this approach we use a rule-based transformation, thus to define the transformation rules, we have to specify the preconditions and the exact actions, that will be executed on the target (view) model. For the preconditions we use graph patterns (to be more exact we define the preconditions using [IQPL]()), and for the actions the framework offers the following options:
+The model transformation tool will be demonstrated using the _Concerto - Telecare (EMF)_ example. In this approach we use a rule-based transformation, thus to define the transformation rules, we have to specify the preconditions and the exact actions, that will be executed on the target (view) model. For the preconditions we use graph patterns (to be more exact we define the preconditions using [IQPL](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage)), and for the actions the framework offers the following options:
  + manipulate (create or delete) elements on the target (view) model (_Element Rule_),
  + manipulate (set or unset) references on the target (view) model (_Reference Rule_),
  + manipulate (set or unset) attributes on the target (view) model (_Attribute Rule_).
@@ -53,4 +53,12 @@ Finally, the _Attribute Rule Descriptor_s are really similar to _Reference Rule 
 
 In this project you will also find some further _.eiq_ files in the _src_ folder, which contain the definition of the graph patterns used during the transformation. This files have to be referred in the _configuration model_ (see _Configuration_ element's _Pattern Resource URIs_ property).
 
+When you define a Sirius editor for a view, you have to do it in a usual manner, except the followings:
+ + Set the _Model File Extension_ in the _Viewpoint_ to the source model's extension
+ + Set the _Domain Class_ in the _Diagram Description_ to the type of the root element of your target (view) model
+ + Set the _Root Expression_ in the _Diagram Description_ to the following: _incquery:initTransformation[configModelURI=URIofTheConfigModel]_
+
+If you open the _representations.aird_ in the _hu.bme.mit.inf.concerto.telecare.example.tdk.sample_ project, you will find a diagram, that will show the simplified view of the source model based on the transformation tool.
+
 #### The IQPL interpreter
+The _IQPL interpreter_ will be demonstrated using the _Socialnetwork_ example. If you check the _.odesign_ in the _org.eclipse.incquery.sirius.interpreter.example.socialnetwork.base.design_ preject, you will see that we use the _IQPL_ language instead of Acceleo or OCL. For more information on the IQPL language chack [this](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage) site, for the example check the _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.sample_ project (open _representations.aird_ and you will find an example diagram for the interpreter).
