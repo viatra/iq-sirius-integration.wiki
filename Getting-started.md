@@ -39,6 +39,7 @@ The model transformation tool will be demonstrated using the _Concerto - Telecar
  + manipulate (create or delete) elements on the target (view) model (_Element Rule_),
  + manipulate (set or unset) references on the target (view) model (_Reference Rule_),
  + manipulate (set or unset) attributes on the target (view) model (_Attribute Rule_).
+
 When a graph pattern (which we used as a precondition) has a new match on the source model, the framework executes the corresponding action (create element / set reference / set attribute). If a match disappears, the earlier executed action will be withdrawn (delete element / unset reference / unset attribute).
 
 We can specify the transformation rules with a _configuration model_. This model will store every information which will be needed by the framework to execute the transformation (rules, used graph patterns, source and target models, etc.).
@@ -47,9 +48,9 @@ In the _hu.bme.mit.concerto.telecare.example.tdk.view.design_ project, the _mode
  + the _Element Type_: in this example this is _Server_; this property tells the framework which kind of element will be managed by this rule on the target model.
  + _Pattern FQN_: in this example this is "hu.bme.mit.concerto.telecare.example.tdk.view.design.patterns.element_server"; this is the _Fully Qualified Name_ of the graph pattern used as precondition.
 
-The _Reference Rule Descriptor_s are used to describe those transformation rules, which are responsible for references on the target model. In this case, we have to specify the _Reference_, which will be managed, the _Pattern FQN_ as a precondition, the _Element Rule Descriptor_ of the owner and the target of the reference.
+The _Reference Rule Descriptor_ s are used to describe those transformation rules, which are responsible for references on the target model. In this case, we have to specify the _Reference_, which will be managed, the _Pattern FQN_ as a precondition, and the _Element Rule Descriptor_ of the owner and the target of the reference.
 
-Finally, the _Attribute Rule Descriptor_s are really similar to _Reference Rule Descriptor_s, but we have to specify the managed attribute and the _Element Rule Descriptor_ of the owner of the attribute.
+Finally, the _Attribute Rule Descriptor_ s are really similar to _Reference Rule Descriptor_ s, but we have to specify the managed attribute and the _Element Rule Descriptor_ of the owner of the attribute.
 
 In this project you will also find some further _.eiq_ files in the _src_ folder, which contain the definition of the graph patterns used during the transformation. This files have to be referred in the _configuration model_ (see _Configuration_ element's _Pattern Resource URIs_ property).
 
@@ -61,4 +62,4 @@ When you define a Sirius editor for a view, you have to do it in a usual manner,
 If you open the _representations.aird_ in the _hu.bme.mit.inf.concerto.telecare.example.tdk.sample_ project, you will find a diagram, that will show the simplified view of the source model based on the transformation tool.
 
 #### The IQPL interpreter
-The _IQPL interpreter_ will be demonstrated using the _Socialnetwork_ example. If you check the _.odesign_ in the _org.eclipse.incquery.sirius.interpreter.example.socialnetwork.base.design_ preject, you will see that we use the _IQPL_ language instead of Acceleo or OCL. For more information on the IQPL language chack [this](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage) site, for the example check the _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.sample_ project (open _representations.aird_ and you will find an example diagram for the interpreter).
+The _IQPL interpreter_ will be demonstrated using the _Socialnetwork_ example. If you check the _.odesign_ in the _org.eclipse.incquery.sirius.interpreter.example.socialnetwork.base.design_ project, you will see that we use the _IQPL_ language instead of Acceleo or OCL. For more information on the IQPL language check [this](http://wiki.eclipse.org/EMFIncQuery/UserDocumentation/QueryLanguage) site, for the example check the _org.eclipse.incquery.viewmodel.sirius.example.socialnetwork.sample_ project (open _representations.aird_ and you will find an example diagram for the interpreter).
