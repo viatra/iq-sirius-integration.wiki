@@ -36,12 +36,14 @@ In the following, the usage of the tool will be explained through some simple ex
 
 #### Model transformation tool
 The model transformation tool will be demonstrated using the _Concerto - Telecare (EMF)_ example. In this approach we use a rule-based transformation, thus to define the transformation rules, we have to specify the preconditions and the exact actions, that will be executed on the target (view) model. For the preconditions we use graph patterns (to be more exact we define the preconditions using [IQPL]()), and for the actions the framework offers the following options:
- + manipulate (create or delete) elements on the target (view) model,
- + manipulate (set or unset) references on the target (view) model,
- + manipulate (set or unset) attributes on the target (view) model.
+ + manipulate (create or delete) elements on the target (view) model (_Element Rule_),
+ + manipulate (set or unset) references on the target (view) model (_Reference Rule_),
+ + manipulate (set or unset) attributes on the target (view) model (_Attribute Rule_).
 When a graph pattern (which we used as a precondition) has a new match on the source model, the framework executes the corresponding action (create element / set reference / set attribute). If a match disappears, the earlier executed action will be withdrawn (delete element / unset reference / unset attribute).
 
 We can specify the transformation rules with a _configuration model_. This model will store every information which will be needed by the framework to execute the transformation (rules, used graph patterns, source and target models, etc.).
 
-
+In the _hu.bme.mit.concerto.telecare.example.tdk.view.design_ project, the _model_ folder contains the mentioned _configuration model_ used for the transformation framework. For instance the _Element Rule Descriptor Server(1)_ element describes the transformation rule which is responsible to manage the _Server_ elements (see the metamodels) on the target (view) model. In this case, we can specify
+ + the _Element Type_: in this example this is _Server_; this property tells the framework which kind of element will be managed by this rule on the target model.
+ + _Pattern FQN_: in this example this is "hu.bme.mit.concerto.telecare.example.tdk.view.design.patterns.element_server"; this is the _Fully Qualified Name_ of the graph pattern used as precondition.
 #### The IQPL interpreter
