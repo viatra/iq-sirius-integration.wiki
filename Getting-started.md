@@ -18,8 +18,8 @@ This page describes the step-by-step installation guide for the _iq-sirius-integ
 
 ### Examples
 In the following, the usage of the tool will be explained through some simple example. There are two examples:
- + _Concerto - Telecare (EMF)_ example: this is used to demonstrate the operation of the model transformation part of this tool. In this, we will model a telecare system in details (e.g. sensors, measurements, servers, etc.) and also create a simplified view for that using the model transformation tool and Sirius.
- + _Socialnetwork_ example: this is used to demonstrate both: the model transformation and the IQPL interpreter. In this, we will model a _social network_: people and relations between them (parent-children relation, friend relation) and create a Sirius based editor using IQPL interpreter. Besides, this contains some basic examples for n-1, 1-n, 1-1 mappings too.
+ + _Concerto - Telecare (EMF)_ example: this is used to demonstrate the operation of the model transformation part of this tool. In this, we model a telecare system in details (e.g. sensors, measurements, servers, etc.) and also create a simplified view for that using the model transformation tool and Sirius.
+ + _Socialnetwork_ example: this is used to demonstrate both: the model transformation and the IQPL interpreter. In this, we model a _social network_: people and relations between them (parent-children relation, friend relation) and create a Sirius based editor using IQPL interpreter. Besides, this contains some basic examples for n-1, 1-n, 1-1 mappings too.
 
 #### Installation
  1. Import the following examples from the repository's _host/examples_ folder:
