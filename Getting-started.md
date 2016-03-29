@@ -4,17 +4,14 @@ This page describes the step-by-step installation guide for the _iq-sirius-integ
 ### Installation guide
  1. Download the _Eclipse Modeling Tools - Mars_ release from the download site (http://www.eclipse.org/downloads/)
  1. Install _Sirius_ from this update site (http://download.eclipse.org/sirius/updates/releases/3.1.4/mars)
- 1. Install _VIATRA Query SDK_ from this update site (VIATRA - http://download.eclipse.org/viatra/updates/integration)
- 1.1 WARNING: This is the unstable version of Viatra Query engine and EVM!
- 1. Install _EMF-IncQuery_ from this update site (http://download.eclipse.org/incquery/updates/release)
- 1. Install _Viatra2_ from this update site (http://download.eclipse.org/viatra2/emf/updates/release)
+ 1. Install _VIATRA Query SDK_ from this update site (VIATRA - http://download.eclipse.org/viatra/updates/integration) **WARNING: This is the unstable version of Viatra Query engine and EVM!**
  1. Clone this repository (_branch v2.0.0_)
  1. Import the following projects from the repository's _host_ folder:
    - _hu.bme.mit.inf.eclipse.logging.utils_
    - _org.eclipse.incquery.sirius.interpreter_
    - _org.eclipse.incquery.viewmodel_
    - _org.eclipse.incquery.viewmodel.sirius_
-   - _org.eclipse.sirius.diagram_(this can be found on this repository: https://github.com/lengyela89/sirius-custom; clone iq-sirius-integration_v3.1.4-custom branch, and import the plugin from there!)
+   - _org.eclipse.sirius.diagram_ (this can be found on this repository: https://github.com/lengyela89/sirius-custom; clone iq-sirius-integration_v3.1.4-custom branch, and import the plugin from there!)
  1. Generate model code for _configuration_ and _traceability_ models (_org.eclipse.incquery.viewmodel/models_)
  1. Add an _API baseline_ or ignore it (_Window/Preferences/Plug-in Development/API Baselines_)
 
